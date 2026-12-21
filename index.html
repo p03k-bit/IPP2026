@@ -828,6 +828,59 @@
     goSlide(0);
 
   </script>
+<!-- WEIHNACHTLICHER SCHNEEFALL -->
 
+<style>
+  .snowflake {
+    position: fixed;
+    top: -30px;
+    color: white;
+    pointer-events: none;
+    z-index: 9999;
+    user-select: none;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 5px rgba(255,255,255,0.8);
+  }
+
+  @keyframes snowfall {
+    0% {
+      transform: translateY(-30px) rotate(0deg);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 0.9;
+    }
+
+    90% {
+      opacity: 0.9;
+    }
+
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const winterSymbols = ["❄", "❅", "❆", "✦", "✧", "★"];
+
+  for (let i = 0; i < 35; i++) {
+    const flake = document.createElement("div");
+
+    flake.className = "snowflake";
+    flake.textContent =
+      winterSymbols[Math.floor(Math.random() * winterSymbols.length)];
+
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (10 + Math.random() * 18) + "px";
+    flake.style.animationDuration = (12 + Math.random() * 15) + "s";
+    flake.style.animationDelay = (-Math.random() * 27) + "s";
+    flake.style.opacity = 0.5 + Math.random() * 0.5;
+
+    document.body.appendChild(flake);
+  }
+</script>
 </body>
 </html>
